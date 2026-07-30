@@ -1,0 +1,74 @@
+{
+  "date": "2026-07-30",
+  "theme_of_day": "Small habits, big results",
+  "sources": [
+    { "title": "How tiny daily routines compound over a year", "url": "https://example.com/tiny-routines", "source_type": "rss", "why_relevant": "Evergreen angle that fits an educational content pillar." },
+    { "title": "Behind the scenes: how creators batch a week of content", "url": "https://example.com/batch-content", "source_type": "duckduckgo", "why_relevant": "Relatable behind-the-scenes hook for short video." }
+  ],
+  "posts": [
+    {
+      "id": "instagram-01",
+      "platform": "instagram",
+      "topic": "educational",
+      "format": "carousel",
+      "idea": "5-slide carousel on building a habit that actually sticks",
+      "angle": "Make it so small it's impossible to skip",
+      "hook": "You don't need motivation. You need a smaller first step.",
+      "caption_primary": "Habits don't fail because you're lazy. They fail because they're too big. Here's the 5-step version that sticks. Swipe → and save this for tomorrow.",
+      "hashtags": ["#habits", "#productivity", "#selfgrowth", "#dailyroutine"],
+      "call_to_action": "Save this and try step 1 tomorrow.",
+      "recommended_post_time": "19:00",
+      "video_outline": [],
+      "video_script": null,
+      "youtube": null,
+      "thread_parts": [],
+      "image_prompt": {
+        "tool": "Google Flow",
+        "prompt": "Clean minimalist carousel cover, warm natural light, a single sticky note on a wooden desk with bold text overlay \"START TINY\", soft shadows, editorial lifestyle photography",
+        "aspect_ratio": "4:5",
+        "style": "warm, editorial, clean",
+        "negative_prompt": "blurry, watermark, distorted text, extra fingers"
+      },
+      "source_refs": ["https://example.com/tiny-routines"],
+      "status": "approved"
+    },
+    {
+      "id": "tiktok-01",
+      "platform": "tiktok",
+      "topic": "behind-the-scenes",
+      "format": "short-video",
+      "idea": "POV: batching a whole week of content in one afternoon",
+      "angle": "Show the messy real process, not the highlight reel",
+      "hook": "I film a week of content in 2 hours. Here's the exact setup.",
+      "caption_primary": "Batching changed everything. One afternoon, seven posts. Here's my real setup (nothing fancy).",
+      "hashtags": ["#contentcreator", "#behindthescenes", "#creatortips"],
+      "call_to_action": "Follow for the full batching template.",
+      "recommended_post_time": "21:00",
+      "video_outline": ["Hook 0-3s: the promise", "Setup 3-10s", "Process 10-25s", "Payoff + CTA 25-30s"],
+      "video_script": {
+        "total_duration": "30s",
+        "voiceover_lang": "en",
+        "hook_line": "I film a week of content in 2 hours. Here's the exact setup.",
+        "scenes": [
+          { "scene": "1 (0-3s)", "duration": "3s", "shot": "close-up of phone on a tripod", "on_screen_text": "1 afternoon = 7 posts", "voiceover_primary": "I film a week of content in 2 hours.", "broll": "hands adjusting a ring light", "sfx": "whoosh" },
+          { "scene": "2 (3-12s)", "duration": "9s", "shot": "wide of the desk setup", "on_screen_text": "The setup", "voiceover_primary": "Phone, a cheap light, and a list of hooks. That's it.", "broll": "pan across desk", "sfx": "soft click" },
+          { "scene": "3 (12-25s)", "duration": "13s", "shot": "time-lapse of recording clips", "on_screen_text": "Batch everything", "voiceover_primary": "Record all your hooks first, then all your b-roll. Never switch tasks.", "broll": "time-lapse recording", "sfx": "upbeat tick" },
+          { "scene": "4 (25-30s)", "duration": "5s", "shot": "creator smiling to camera", "on_screen_text": "Save 6 hours a week", "voiceover_primary": "Follow for the full template.", "broll": "calendar filling up", "sfx": "ding" }
+        ],
+        "cta_line": "Follow for the full batching template.",
+        "music": "upbeat lo-fi"
+      },
+      "youtube": null,
+      "thread_parts": [],
+      "image_prompt": {
+        "tool": "Google Flow",
+        "prompt": "Vertical thumbnail, creator at a tidy desk with a phone on a tripod and a softbox light, warm tones, bold text overlay \"1 AFTERNOON = 7 POSTS\", high contrast, lifestyle photography",
+        "aspect_ratio": "9:16",
+        "style": "warm, energetic, clean",
+        "negative_prompt": "blurry, watermark, distorted text, extra fingers"
+      },
+      "source_refs": ["https://example.com/batch-content"],
+      "status": "approved"
+    }
+  ]
+}

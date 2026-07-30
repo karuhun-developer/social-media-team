@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📱 Content Plan Viewer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h1>📱 Social Media Plan</h1>
+      <div class="controls">
+        <select v-model="selectedDate" @change="loadPlan">
+          <option v-for="d in dates" :key="d.date" :value="d.date">
+            {{ d.date }} — {{ d.theme_of_day || 'untitled' }} ({{ d.post_count }} posts)
+          </option>
+        </select>
+        <button @click="reload" title="Reload">↻</button>
+      </div>
+    </header>
+
+    <main>
+      <p v-if="loading" class="muted">Loading…</p>
+      <p v-else-if="error" class="error">{{ error }}</p>
+
+      <template v-else-if="plan">
+        <section class="hero">
+          <h2>{{ plan.theme_of_day }}</h2>
+          <p class="muted">
+            {{ plan.date }} · {{ plan.timezone }} · {{ plan.posts.length }} posts ·
+            <span class="policy">{{ plan.language_policy }}</span>
+          </p>
+        </section>
+
+        <nav class="tabs">
+          <button v-for="t in platformTabs" :key="t"
+                  :class="{ active: activeTab === t }" @click="activeTab = t">
+            {{ t }} <span class="count">{{ countFor(t) }}</span>
+          </button>
+        </nav>
+
+        <div class="grid">
+          <article v-for="post in filteredPosts" :key="post.id" class="card"
+                   :style="{ borderTopColor: platformColor(post.platform) }">
+            <div class="card-head">
+              <span class="badge platform" :style="{ background: platformColor(post.platform), borderColor: platformColor(post.platform) }">{{ post.platform }}</span>
+              <span class="badge topic">{{ post.topic }}</span>
+              <span class="badge fmt">{{ post.format }}</span>
+              <span class="badge status" :class="post.status">{{ post.status }}</span>
+            </div>
+
+            <p class="hook" v-if="post.hook">🎣 {{ post.hook }}</p>
+            <p class="idea"><strong>{{ post.idea }}</strong></p>
+            <p class="angle muted" v-if="post.angle">🎯 {{ post.angle }}</p>
+
+            <div class="caption">
+              <div class="cap-toggle" v-if="post.caption_secondary">
+                <button :class="{on: !capAlt[post.id]}" @click="capAlt[post.id]=false">Primary</button>
+                <button :class="{on: capAlt[post.id]}" @click="capAlt[post.id]=true">Alt</button>
+              </div>
+              <p>{{ currentCaption(post) }}</p>
+            </div>
+
+            <div class="tags" v-if="post.hashtags && post.hashtags.length">
+              <span class="tag" v-for="h in post.hashtags" :key="h">{{ h }}</span>
+            </div>
+
+            <ul class="outline" v-if="post.video_outline && post.video_outline.length">
+              <li v-for="(s,i) in post.video_outline" :key="i">{{ s }}</li>
+            </ul>
+
+            <div class="vscript" v-if="post.video_script && post.video_script.scenes">
+              <button class="vs-head" @click="show.script[post.id] = !show.script[post.id]">
+                <span class="caret" :class="{ open: show.script[post.id] }">▸</span>
+                🎥 Video script
+                <span class="muted" v-if="post.video_script.total_duration">· {{ post.video_script.total_duration }}</span>
+                <span class="muted">· {{ post.video_script.scenes.length }} scenes</span>
+              </button>
+              <div v-show="show.script[post.id]">
+                <p class="vs-hook" v-if="post.video_script.hook_line">“{{ post.video_script.hook_line }}”</p>
+                <div class="scene" v-for="(sc,i) in post.video_script.scenes" :key="i">
+                  <span class="scene-t">{{ sc.scene }}<span v-if="sc.duration"> · {{ sc.duration }}</span></span>
+                  <span v-if="sc.on_screen_text" class="ost">🔤 {{ sc.on_screen_text }}</span>
+                  <span v-if="sc.shot" class="muted">🎞️ {{ sc.shot }}</span>
+                  <span v-if="sc.voiceover_primary" class="vo">🎙️ {{ sc.voiceover_primary }}</span>
+                  <span v-if="sc.broll" class="muted">🎬 {{ sc.broll }}</span>
+                </div>
+                <p class="vs-cta" v-if="post.video_script.cta_line">📣 {{ post.video_script.cta_line }}</p>
+              </div>
+            </div>
+
+            <div class="yt" v-if="post.youtube">
+              <p>▶️ <strong>{{ post.youtube.title }}</strong></p>
+              <p class="muted">{{ post.youtube.description }}</p>
+            </div>
+
+            <div class="imgprompt" v-if="post.image_prompt">
+              <button class="ip-head" @click="show.prompt[post.id] = !show.prompt[post.id]">
+                <span class="caret" :class="{ open: show.prompt[post.id] }">▸</span>
+                🖼️ Image prompt · {{ post.image_prompt.tool || (imageTool && imageTool.name) }} · {{ post.image_prompt.aspect_ratio }}
+              </button>
+              <code v-show="show.prompt[post.id]">{{ post.image_prompt.prompt }}</code>
+            </div>
+
+            <div class="meta-row">
+              <span class="time">⏰ {{ post.recommended_post_time }}</span>
+              <span class="cta muted" v-if="post.call_to_action">📣 {{ post.call_to_action }}</span>
+            </div>
+
+            <div class="links" v-if="post.source_refs && post.source_refs.length">
+              <a v-for="(u,i) in post.source_refs" :key="i" :href="u" target="_blank" rel="noopener">🔗 source {{ i+1 }}</a>
+            </div>
+
+            <div class="actions">
+              <button @click="copy(currentCaption(post))">Copy caption</button>
+              <button v-if="post.video_script" @click="copy(scriptText(post))">Copy script</button>
+              <button v-if="post.image_prompt" @click="copy(post.image_prompt.prompt)">Copy image prompt</button>
+              <a v-if="post.image_prompt && imageTool && imageTool.url" class="flow-link" :href="imageTool.url" target="_blank" rel="noopener">→ {{ imageTool.name }}</a>
+            </div>
+          </article>
+        </div>
+      </template>
+
+      <p v-else class="muted">No plan yet. Run <code>/daily-plan</code> first.</p>
+    </main>
+
+    <footer class="foot muted">
+      Portable multi-agent social media team · generate images manually in your configured image tool
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "producer": {
+      "mode": "primary",
+      "description": "Social-media team orchestrator: generate the daily schedule + post ideas on-demand",
+      "prompt": "{file:./prompts/roles/producer.md}",
+      "temperature": 0.3,
+      "permission": { "edit": "allow", "bash": "allow", "webfetch": "allow" }
+    },
+    "researcher": {
+      "mode": "subagent",
+      "description": "Trend scout from free sources (Hacker News, RSS, DuckDuckGo)",
+      "prompt": "{file:./prompts/roles/researcher.md}",
+      "temperature": 0.2,
+      "permission": { "edit": "allow", "bash": "allow", "webfetch": "allow" }
+    },
+    "planner": {
+      "mode": "subagent",
+      "description": "Idea strategist: theme_of_day + post allocation across the configured platforms",
+      "prompt": "{file:./prompts/roles/planner.md}",
+      "temperature": 0.4
+    },
+    "copywriter": {
+      "mode": "subagent",
+      "description": "Per-platform copywriter (captions, hook, hashtags, outline)",
+      "prompt": "{file:./prompts/roles/copywriter.md}",
+      "temperature": 0.7
+    },
+    "scriptwriter": {
+      "mode": "subagent",
+      "description": "Full scene-by-scene video-script writer for video-format posts",
+      "prompt": "{file:./prompts/roles/scriptwriter.md}",
+      "temperature": 0.6
+    },
+    "image-prompt": {
+      "mode": "subagent",
+      "description": "Image prompt engineer for the configured image tool (text prompts, not an API)",
+      "prompt": "{file:./prompts/roles/image-prompt.md}",
+      "temperature": 0.6
+    },
+    "editor": {
+      "mode": "subagent",
+      "description": "QC & schema validator (approved / needs-revision)",
+      "prompt": "{file:./prompts/roles/editor.md}",
+      "temperature": 0.1
+    }
+  }
+}

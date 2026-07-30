@@ -1,0 +1,88 @@
+{
+  "brand": {
+    "name": "Your Brand",
+    "one_liner": "Who you are and who you post for — e.g. 'daily bite-sized tips for home cooks'.",
+    "featured_topic": null,
+    "featured_min_pct": 0
+  },
+  "niche": {
+    "description": "lifestyle / education (change this to your niche)",
+    "topics": ["educational", "behind-the-scenes", "trending", "community"],
+    "keywords": ["your", "core", "keywords", "here"]
+  },
+  "language": {
+    "caption_primary": "en",
+    "caption_secondary": null,
+    "image_prompt_language": "en"
+  },
+  "timezone": {
+    "iana": "UTC",
+    "label": "local time",
+    "utc_offset_hours": 0
+  },
+  "image_tool": {
+    "name": "Google Flow",
+    "url": "https://labs.google/fx/id/tools/flow"
+  },
+  "platforms": [
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "color": "#E1306C",
+      "formats": ["image", "carousel", "short-video"],
+      "aspect_ratios": ["4:5", "1:1", "9:16"],
+      "hashtag_range": [3, 8],
+      "post_times": ["11:00", "19:00"],
+      "video": true,
+      "requires": []
+    },
+    {
+      "id": "tiktok",
+      "label": "TikTok",
+      "color": "#FF0050",
+      "formats": ["short-video"],
+      "aspect_ratios": ["9:16"],
+      "hashtag_range": [3, 5],
+      "post_times": ["19:00", "21:00"],
+      "video": true,
+      "requires": ["video_outline", "video_script"]
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "color": "#FF0000",
+      "formats": ["short-video", "long-video"],
+      "aspect_ratios": ["9:16", "16:9"],
+      "hashtag_range": [3, 5],
+      "post_times": ["17:00", "20:00"],
+      "video": true,
+      "requires": ["youtube", "video_script"]
+    },
+    {
+      "id": "x",
+      "label": "X (Twitter)",
+      "color": "#000000",
+      "formats": ["text", "image"],
+      "aspect_ratios": ["16:9", "1:1"],
+      "hashtag_range": [0, 3],
+      "post_times": ["09:00", "18:00"],
+      "video": false,
+      "requires": []
+    }
+  ],
+  "sources": {
+    "hackernews": {
+      "enabled": false,
+      "queries": []
+    },
+    "rss": {
+      "enabled": true,
+      "feeds": [
+        "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"
+      ]
+    },
+    "duckduckgo": {
+      "enabled": true
+    }
+  }
+}
